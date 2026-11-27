@@ -243,7 +243,7 @@ const server = http.createServer(async (req, res) => {
 
     if (await handleGate(req, res, pathname)) return;
 
-    if (method === "GET" && (STATIC_FILES.has(pathname) || pathname.startsWith("/uploads/listings/"))) {
+    if (method === "GET" && (STATIC_FILES.has(pathname) || pathname.startsWith("/uploads/listings/") || /^\/examples\/EXV-[A-Z]{2}\.jpg$/.test(pathname))) {
       if (serveStatic(req, res, pathname)) return;
     }
     if (method === "GET" && pathname === "/robots.txt") return robotsTxt(res);
